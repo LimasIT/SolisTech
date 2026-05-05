@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolisTech Soluções Digitais | Indaiatuba-SP</title>
+    <meta name="description" content="Sites profissionais e sistemas sob medida para te colocar à frente. Criação de sites, automações no WhatsApp e landing pages em Indaiatuba-SP.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= Variaveis de CSS ================= */
+        :root {
+            --bg-color-1: #05070e;     
+            --bg-color-2: #0a0e17;     
+            --surface-color: #111827;  
+            --primary-color: #3b82f6;  
+            --primary-hover: #2563eb;  
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --text-main: #ffffff;      
+            --text-muted: #94a3b8;     
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #128C7E;
+            --divider: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* ================= Reset ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color-1);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= Tipografia ================= */
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            text-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        /* ================= Botões ================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px var(--primary-glow);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ================= Layout e Divisões ================= */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--divider);
+        }
+
+        #home, #portfolio, #contato { background-color: var(--bg-color-1); }
+        #produtos, #sobre { background-color: var(--bg-color-2); }
+
+        /* ================= Header ================= */
+        header {
+            background-color: rgba(5, 7, 14, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-slogan {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* ================= Hero Section ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-code-icon {
+            position: absolute;
+            top: 15%;
+            right: 5%;
+            font-size: 8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            opacity: 0.15;
+            text-shadow: 0 0 50px var(--primary-color);
+            z-index: 0;
+            user-select: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-text .slogan {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-text .desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-feature-item i {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Cores específicas dos ícones da Home */
+        .icon-rapido { color: #FBBF24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); } /* Amarelo */
+        .icon-sob-medida { 
+            color: #ef4444; /* Vermelho */
+            background-color: #ffffff; /* Fundo branco para contraste Red/White */
+            border-radius: 50%;
+            padding: 2px;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        } 
+        .icon-seguranca { color: var(--primary-color); text-shadow: 0 0 10px var(--primary-glow); } /* Azul Padrão */
+
+        .hero-feature-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .hero-feature-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* ================= Soluções ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: left;
+            transition: var(--transition);
+            border: 1px solid var(--divider);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: #161f33;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cores originais e ilustrativas dos ícones de serviços */
+        .icon-sites { color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.3); } /* Azul Claro/Código */
+        .icon-landing { color: #f97316; text-shadow: 0 0 15px rgba(249, 115, 22, 0.3); } /* Laranja/Foguete */
+        .icon-whats { color: #25D366; text-shadow: 0 0 15px rgba(37, 211, 102, 0.3); } /* Verde WhatsApp */
+        .icon-sistemas { color: #94a3b8; text-shadow: 0 0 15px rgba(148, 163, 184, 0.3); } /* Cinza/Engrenagem */
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ================= Portfólio ================= */
+        .portfolio-grid {
+            /* Retornado para o tamanho menor original */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background-color: var(--surface-color);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--divider);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            /* Retornado para o ratio original */
+            padding-bottom: 75%; 
+            height: 0;
+            overflow: hidden;
+            background-color: #e5e7eb; 
+        }
+
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* Desabilita interação para não conflitar com a âncora invisível */
+            pointer-events: none; 
+        }
+
+        /* Camada invisível que deixa a área do site 100% clicável */
+        .iframe-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--surface-color);
+        }
+
+        .portfolio-info h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .portfolio-info span {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ================= Sobre Nós ================= */
+        .sobre-content {
+            background-color: var(--surface-color);
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid var(--divider);
+        }
+
+        .sobre-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-content p strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ================= Contato ================= */
+        .contato-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(145deg, var(--surface-color), var(--bg-color-1));
+            padding: 5rem 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--divider);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contato-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 300px; height: 300px;
+            background: var(--primary-color);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .contato-info {
+            margin-bottom: 2.5rem;
+            z-index: 1;
+        }
+
+        .contato-info p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Ícone de local agora em vermelho */
+        .icon-local {
+            color: #ef4444; 
+            margin-right: 0.5rem;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .icon-handshake {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .contato-wrapper .btn-whatsapp {
+            z-index: 1;
+        }
+
+        /* ================= Footer ================= */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            background-color: #030408;
+            border-top: 1px solid var(--divider);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ================= Botão Flutuante WhatsApp ================= */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            background-color: var(--whatsapp-hover);
+        }
+
+        /* ================= Animações ================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ================= Responsividade ================= */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-image {
+                margin-top: 2rem;
+            }
+            .hero-image img {
+                transform: none;
+            }
+            .hero-text .desc {
+                margin: 0 auto 2.5rem;
+            }
+            .bg-code-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .hero-features {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .sobre-content {
+                padding: 2rem 1.5rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo-container">
+                <div class="logo">Solis<span class="highlight">Tech</span></div>
+                <div class="logo-slogan">Soluções Digitais</div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#produtos">Soluções</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home / Hero Section -->
+        <section id="home" class="hero">
+            <div class="bg-code-icon">&lt;/&gt;</div>
+            <div class="container hero-content fade-in">
+                <div class="hero-text">
+                    <h1>Solis<span class="highlight">Tech</span></h1>
+                    <div class="slogan">Sites profissionais e sistemas sob medida para te colocar à frente.</div>
+                    <p class="desc">Transformamos a tecnologia no maior aliado do seu negócio. Projetamos presença digital focada em conversão, segurança e resultados reais para sua empresa.</p>
+                    
+                    <div class="hero-features">
+                        <div class="hero-feature-item">
+                            <i class="fas fa-bolt icon-rapido"></i>
+                            <h4>Atendimento Rápido</h4>
+                            <p>Suporte humano, dedicado e personalizado.</p>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="fas fa-bullseye icon-sob-medida"></i>
+                            <h4>Sob Medida</h4>
+                            <p>Projetos desenvolvidos perfeitamente para você.</p>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="fas fa-shield-alt icon-seguranca"></i>
+                            <h4>Segurança Total</h4>
+                            <p>Foco na proteção e prevenção de dados.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5519971244645?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20SolisTech." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Solicitar Orçamento
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <!-- Imagem atualizada -->
+                    <img src="img/home_page_SolisTech.png" alt="Notebook exibindo site moderno e códigos" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Soluções (Produtos) -->
+        <section id="produtos">
+            <div class="container fade-in">
+                <h2>Nossas <span class="highlight">Soluções</span></h2>
+                <div class="cards-grid">
+                    
+                    <div class="card">
+                        <i class="fas fa-laptop-code icon-sites"></i>
+                        <h3>Criação de Sites</h3>
+                        <p>Presença digital forte com sites institucionais modernos, rápidos e otimizados para o Google.</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-rocket icon-landing"></i>
+                        <h3>Landing Pages</h3>
+                        <p>Páginas de alta conversão estruturadas com copy estratégica para transformar visitantes em clientes reais.</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fab fa-whatsapp icon-whats"></i>
+                        <h3>Automações no WhatsApp</h3>
+                        <p>Ganhe tempo e não perca vendas. Otimize seu atendimento operando no automático 24h por dia.</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fas fa-cogs icon-sistemas"></i>
+                        <h3>Sistemas Personalizados</h3>
+                        <p>Softwares sob medida para organizar processos e resolver de forma definitiva os gargalos da sua operação.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Portfólio -->
+        <section id="portfolio">
+            <div class="container fade-in">
+                <h2>Um pouco do nosso <span class="highlight">Trabalho...</span></h2>
+                <div class="portfolio-grid">
+                    
+                    <!-- Projeto 1 -->
+                    <div class="portfolio-item">
+                        <div class="iframe-wrapper">
+                            <iframe src="https://limasit.github.io/Casa-das-Motos-Indaiatuba/" title="Preview Casa das Motos Indaiatuba" loading="lazy"></iframe>
+                            <!-- Overlay clicável que leva pro site -->
+                            <a href="https://limasit.github.io/Casa-das-Motos-Indaiatuba/" target="_blank" rel="noopener noreferrer" class="iframe-overlay" aria-label="Acessar site Casa das Motos"></a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Casa das Motos</h3>
+                            <span>Visitar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 2 -->
+                    <div class="portfolio-item">
+                        <div class="iframe-wrapper">
+                            <iframe src="https://limasit.github.io/Mais-Odonto-Prime/" title="Preview Mais Odonto Prime" loading="lazy"></iframe>
+                            <!-- Overlay clicável que leva pro site -->
+                            <a href="https://limasit.github.io/Mais-Odonto-Prime/" target="_blank" rel="noopener noreferrer" class="iframe-overlay" aria-label="Acessar site Mais Odonto Prime"></a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Mais Odonto Prime</h3>
+                            <span>Visitar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="portfolio-item">
+                        <div class="iframe-wrapper">
+                            <iframe src="https://limasit.github.io/Victory_Nails_Designer/" title="Preview Victory Nails Designer" loading="lazy"></iframe>
+                            <!-- Overlay clicável que leva pro site -->
+                            <a href="https://limasit.github.io/Victory_Nails_Designer/" target="_blank" rel="noopener noreferrer" class="iframe-overlay" aria-label="Acessar site Victory Nails Designer"></a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Victory Nails Designer</h3>
+                            <span>Visitar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sobre Nós -->
+        <section id="sobre">
+            <div class="container fade-in">
+                <h2>Sobre a <span class="highlight">SolisTech</span></h2>
+                <div class="sobre-content">
+                    <p>Nascida em Indaiatuba-SP, a SolisTech surgiu com o propósito claro de descomplicar a tecnologia para empreendedores e negócios locais. Acreditamos que uma base digital sólida é o motor do crescimento no mercado atual.</p>
+                    <p>Nossa história é pautada na confiança e na parceria. Trabalhamos fundamentados em valores inegociáveis: <strong>inovação constante, transparência nas entregas e foco absoluto no sucesso do cliente</strong>. Seja presencial ou online, estamos aqui para construir as melhores soluções para a sua realidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contato -->
+        <section id="contato">
+            <div class="container fade-in">
+                <div class="contato-wrapper">
+                    <h2>Vamos <span class="highlight">Conversar?</span></h2>
+                    
+                    <div class="contato-info">
+                        <p><i class="fas fa-map-marker-alt icon-local"></i> Indaiatuba - SP</p>
+                        <p><i class="fas fa-handshake icon-handshake"></i> Atendimento Presencial e Online em todo o Brasil</p>
+                    </div>
+
+                    <a href="https://wa.me/5519971244645?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20SolisTech." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Falar com Especialista
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> SolisTech Soluções Digitais. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Fixo WhatsApp -->
+    <a href="https://wa.me/5519971244645?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20SolisTech." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Entre em contato pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
